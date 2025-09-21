@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diet Compass — Behavioral Nutrition Survey</title>
+  <meta name="description" content="A professional behavioral diet survey providing a personalized nutrition report and advice." />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="Diet Compass — Behavioral Nutrition Survey" />
+  <meta property="og:description" content="Answer 10 quick questions and get a personalized diet report with actionable advice. Runs entirely in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/favicon.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <h1 class="brand">Diet Compass</h1>
+      <p class="tagline">Behavioral Nutrition Survey & Personalized Advice</p>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <section class="intro" aria-describedby="intro-desc">
+      <p id="intro-desc">Answer 10 quick questions about your eating habits. You’ll receive a personalized report with practical dietary advice. No data is uploaded; everything runs locally in your browser.</p>
+      <div class="disclaimer" role="note">This tool is educational and not a substitute for professional medical advice.</div>
+    </section>
+
+    <section id="survey-section" class="card" aria-labelledby="survey-title">
+      <div class="card-header">
+        <h2 id="survey-title">Your Behavioral Diet Survey</h2>
+        <div class="progress">
+          <div id="progress-bar" class="progress-bar" style="width: 0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" role="progressbar"></div>
+        </div>
+      </div>
+
+      <form id="survey-form" novalidate>
+        <ol id="questions" class="questions" aria-live="polite"></ol>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Get My Report</button>
+          <button type="button" id="reset-btn" class="btn" aria-label="Reset survey">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="report-section" class="card hidden" aria-labelledby="report-title">
+      <div class="card-header">
+        <h2 id="report-title">Your Personalized Diet Report</h2>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-summary">
+          <h3>Overview</h3>
+          <p id="report-overview">Your results will appear here.</p>
+          <div class="score-pill" id="score-pill" aria-live="polite">Score: —</div>
+          <ul class="domain-scores" id="domain-scores" aria-live="polite"></ul>
+        </div>
+
+        <div class="report-advice">
+          <h3>Personalized Advice</h3>
+          <div id="advice-list" class="advice-list"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="print-btn" class="btn">Print / Save PDF</button>
+        <button type="button" id="retake-btn" class="btn secondary">Retake Survey</button>
+      </div>
+
+      <div class="card" id="save-result-card" aria-labelledby="save-title">
+        <div class="card-header">
+          <h3 id="save-title">Save this result (optional)</h3>
+        </div>
+        <div class="save-grid">
+          <label>
+            <span>Full name</span>
+            <input type="text" id="save-name" placeholder="e.g., Alex Rivera" />
+          </label>
+          <label>
+            <span>Email (optional)</span>
+            <input type="email" id="save-email" placeholder="name@example.com" />
+          </label>
+          <div class="actions">
+            <button type="button" id="save-btn" class="btn primary">Save Result</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Diet Compass. For educational purposes only.</p>
+      <a class="admin-link" href="#admin" aria-label="Admin panel">Admin</a>
+    </div>
+  </footer>
+
+  <!-- Admin Panel -->
+  <section id="admin-section" class="container hidden" aria-labelledby="admin-title">
+    <div class="card">
+      <div class="card-header">
+        <h2 id="admin-title">Admin — Saved Individual Reports</h2>
+      </div>
+      <div id="admin-auth" class="admin-auth">
+        <p>Enter passcode to access the admin panel.</p>
+        <div class="auth-row">
+          <input type="password" id="admin-passcode" placeholder="Passcode" />
+          <button type="button" id="admin-login-btn" class="btn primary">Unlock</button>
+        </div>
+        <div class="hint">Default passcode: admin123 (change in code)</div>
+      </div>
+      <div id="admin-content" class="hidden">
+        <div class="admin-actions">
+          <button type="button" id="export-json" class="btn">Export JSON</button>
+          <button type="button" id="export-csv" class="btn">Export CSV</button>
+          <button type="button" id="admin-logout-btn" class="btn secondary">Lock</button>
+        </div>
+        <div id="records-empty" class="hint">No saved reports yet.</div>
+        <div id="records-list" class="records-list"></div>
+        <div id="record-detail" class="record-detail hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <noscript>
+    Please enable JavaScript to take this survey and view your report.
+  </noscript>
+  </body>
+  </html>
+
+
