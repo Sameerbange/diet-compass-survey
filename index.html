@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header class="site-header" role="banner">
@@ -35,7 +36,7 @@
 
   <main id="main" class="container" role="main">
     <section class="intro" aria-describedby="intro-desc">
-      <p id="intro-desc">Answer 10 quick questions about your eating habits. You’ll receive a personalized report with practical dietary advice. No data is uploaded; everything runs locally in your browser.</p>
+      <p id="intro-desc">Answer 10 quick questions about your eating habits. You'll receive a personalized report with practical dietary advice tailored to your responses.</p>
       <div class="disclaimer" role="note">This tool is educational and not a substitute for professional medical advice.</div>
     </section>
 
@@ -83,20 +84,23 @@
 
       <div class="card" id="save-result-card" aria-labelledby="save-title">
         <div class="card-header">
-          <h3 id="save-title">Save this result (optional)</h3>
+          <h3 id="save-title">Save your result</h3>
         </div>
         <div class="save-grid">
           <label>
-            <span>Full name</span>
-            <input type="text" id="save-name" placeholder="e.g., Alex Rivera" />
+            <span>Full name *</span>
+            <input type="text" id="save-name" placeholder="e.g., Alex Rivera" required />
           </label>
           <label>
-            <span>Email (optional)</span>
-            <input type="email" id="save-email" placeholder="name@example.com" />
+            <span>Email address *</span>
+            <input type="email" id="save-email" placeholder="name@example.com" required />
           </label>
           <div class="actions">
             <button type="button" id="save-btn" class="btn primary">Save Result</button>
           </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 8px;">
+            * Required fields. Your data will be stored locally and can be accessed by administrators.
+          </p>
         </div>
       </div>
     </section>
@@ -109,32 +113,138 @@
     </div>
   </footer>
 
-  <!-- Admin Panel -->
-  <section id="admin-section" class="container hidden" aria-labelledby="admin-title">
-    <div class="card">
-      <div class="card-header">
-        <h2 id="admin-title">Admin — Saved Individual Reports</h2>
+  <!-- Admin Modal -->
+  <div id="admin-modal" class="admin-modal hidden">
+    <div class="admin-modal-backdrop"></div>
+    <div class="admin-modal-content">
+      <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <button type="button" id="close-admin" class="close-btn">×</button>
       </div>
+      
       <div id="admin-auth" class="admin-auth">
-        <p>Enter passcode to access the admin panel.</p>
-        <div class="auth-row">
-          <input type="password" id="admin-passcode" placeholder="Passcode" />
-          <button type="button" id="admin-login-btn" class="btn primary">Unlock</button>
+        <div class="auth-container">
+          <h3>Access Required</h3>
+          <p>Enter passcode to access the admin panel</p>
+          <div class="auth-form">
+            <input type="password" id="admin-passcode" placeholder="Admin Passcode" />
+            <button type="button" id="admin-login-btn" class="btn primary">Unlock Dashboard</button>
+          </div>
+          <p class="auth-hint">Contact system administrator for access credentials</p>
         </div>
-        <div class="hint">Default passcode: admin123 (change in code)</div>
       </div>
-      <div id="admin-content" class="hidden">
-        <div class="admin-actions">
-          <button type="button" id="export-json" class="btn">Export JSON</button>
-          <button type="button" id="export-csv" class="btn">Export CSV</button>
-          <button type="button" id="admin-logout-btn" class="btn secondary">Lock</button>
+      
+      <div id="admin-dashboard" class="admin-dashboard hidden">
+        <div class="dashboard-header">
+          <div class="dashboard-actions">
+            <button type="button" id="export-json" class="btn secondary">Export JSON</button>
+            <button type="button" id="export-csv" class="btn secondary">Export CSV</button>
+            <button type="button" id="refresh-data" class="btn secondary">Refresh Data</button>
+            <button type="button" id="clear-all-data" class="btn danger">Clear All Data</button>
+            <button type="button" id="admin-logout" class="btn danger">Lock Dashboard</button>
+          </div>
         </div>
-        <div id="records-empty" class="hint">No saved reports yet.</div>
-        <div id="records-list" class="records-list"></div>
-        <div id="record-detail" class="record-detail hidden"></div>
+        
+        <div class="dashboard-content">
+          <div class="analytics-section">
+            <h3>Analytics Overview</h3>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                  <div class="stat-label">Total Submissions</div>
+                  <div class="stat-value" id="total-submissions">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                  <div class="stat-label">Average Score</div>
+                  <div class="stat-value" id="average-score">0%</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                  <div class="stat-label">This Week</div>
+                  <div class="stat-value" id="weekly-submissions">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                  <div class="stat-label">Completion Rate</div>
+                  <div class="stat-value" id="completion-rate">0%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="charts-section">
+            <h3>Data Visualization</h3>
+            <div class="charts-grid">
+              <div class="chart-card">
+                <h4>Score Distribution</h4>
+                <canvas id="score-chart" width="300" height="200"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4>Domain Averages</h4>
+                <canvas id="domain-chart" width="300" height="200"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4>Submissions Over Time</h4>
+                <canvas id="trend-chart" width="300" height="200"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4>Response Patterns</h4>
+                <canvas id="response-chart" width="300" height="200"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4>Improvement Areas</h4>
+                <canvas id="improvement-chart" width="300" height="200"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4>Completion Analysis</h4>
+                <canvas id="completion-chart" width="300" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="detailed-analytics">
+            <h3>Detailed Analytics</h3>
+            <div class="analytics-grid">
+              <div class="analytics-card">
+                <h4>Top Performing Domains</h4>
+                <div id="top-domains" class="domain-list"></div>
+              </div>
+              <div class="analytics-card">
+                <h4>Areas Needing Attention</h4>
+                <div id="weak-domains" class="domain-list"></div>
+              </div>
+              <div class="analytics-card">
+                <h4>Response Statistics</h4>
+                <div id="response-stats" class="stats-list"></div>
+              </div>
+              <div class="analytics-card">
+                <h4>User Engagement</h4>
+                <div id="engagement-metrics" class="metrics-list"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="reports-section">
+            <h3>Individual Reports</h3>
+            <div id="records-empty" class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p>No saved reports yet</p>
+            </div>
+            <div id="records-list" class="records-list"></div>
+            <div id="record-detail" class="record-detail hidden"></div>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <script src="assets/app.js"></script>
   <script>
