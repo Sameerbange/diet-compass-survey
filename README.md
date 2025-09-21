@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Diet Compass — Behavioral Nutrition Survey
 
 A professional, responsive static site that runs a 10‑question behavioral diet survey, computes an overall and domain‑specific score, and generates a personalized advice report. All logic runs locally in the browser.
@@ -29,3 +30,7 @@ Open `index.html` in any modern browser. No build step needed.
 
 
 
+=======
+# diet-compass-survey
+Behavioral Nutrition Survey &amp; Personalized Advice
+>>>>>>> 98cfab0d4de1e7301fdb52fe3de3fd5e3a20e01f
