@@ -58,6 +58,30 @@
       </form>
     </section>
 
+    <section id="user-info-section" class="card hidden" aria-labelledby="user-info-title">
+      <div class="card-header">
+        <h2 id="user-info-title">Almost Done!</h2>
+        <p>Please provide your details to receive your personalized report</p>
+      </div>
+      
+      <div class="save-grid">
+        <label>
+          <span>Full name *</span>
+          <input type="text" id="user-name" />
+        </label>
+        <label>
+          <span>Email address *</span>
+          <input type="email" id="user-email" />
+        </label>
+        <div class="actions">
+          <button type="button" id="continue-to-results" class="btn primary">Get My Report</button>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 8px;">
+          * Required fields. Your data will be stored locally and can be accessed by administrators.
+        </p>
+      </div>
+    </section>
+
     <section id="report-section" class="card hidden" aria-labelledby="report-title">
       <div class="card-header">
         <h2 id="report-title">Your Personalized Diet Report</h2>
@@ -80,28 +104,6 @@
       <div class="actions">
         <button type="button" id="print-btn" class="btn">Print / Save PDF</button>
         <button type="button" id="retake-btn" class="btn secondary">Retake Survey</button>
-      </div>
-
-      <div class="card" id="save-result-card" aria-labelledby="save-title">
-        <div class="card-header">
-          <h3 id="save-title">Save your result</h3>
-        </div>
-        <div class="save-grid">
-          <label>
-            <span>Full name *</span>
-            <input type="text" id="save-name" placeholder="e.g., Alex Rivera" required />
-          </label>
-          <label>
-            <span>Email address *</span>
-            <input type="email" id="save-email" placeholder="name@example.com" required />
-          </label>
-          <div class="actions">
-            <button type="button" id="save-btn" class="btn primary">Save Result</button>
-          </div>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 8px;">
-            * Required fields. Your data will be stored locally and can be accessed by administrators.
-          </p>
-        </div>
       </div>
     </section>
   </main>
